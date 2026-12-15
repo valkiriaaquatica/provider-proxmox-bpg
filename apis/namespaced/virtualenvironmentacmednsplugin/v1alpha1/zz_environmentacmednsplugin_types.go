@@ -20,10 +20,7 @@ type EnvironmentAcmeDNSPluginInitParameters struct {
 	// API plugin name.
 	API *string `json:"api,omitempty" tf:"api,omitempty"`
 
-	// (Map of String) DNS plugin data.
-	// DNS plugin data.
-	// +mapType=granular
-	Data map[string]*string `json:"data,omitempty" tf:"data,omitempty"`
+	Data map[string]*string `json:"dataSecretRef,omitempty" tf:"-"`
 
 	// DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.11+. Mutually exclusive with `data`. Pair with `data_wo_version` to push rotated values.
 	// +mapType=granular
@@ -54,11 +51,6 @@ type EnvironmentAcmeDNSPluginObservation struct {
 	// (String) API plugin name.
 	// API plugin name.
 	API *string `json:"api,omitempty" tf:"api,omitempty"`
-
-	// (Map of String) DNS plugin data.
-	// DNS plugin data.
-	// +mapType=granular
-	Data map[string]*string `json:"data,omitempty" tf:"data,omitempty"`
 
 	// DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.11+. Mutually exclusive with `data`. Pair with `data_wo_version` to push rotated values.
 	// +mapType=granular
@@ -96,8 +88,7 @@ type EnvironmentAcmeDNSPluginParameters struct {
 	// (Map of String) DNS plugin data.
 	// DNS plugin data.
 	// +kubebuilder:validation:Optional
-	// +mapType=granular
-	Data map[string]*string `json:"data,omitempty" tf:"data,omitempty"`
+	DataSecretRef *v1.LocalSecretReference `json:"dataSecretRef,omitempty" tf:"-"`
 
 	// DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.11+. Mutually exclusive with `data`. Pair with `data_wo_version` to push rotated values.
 	// +kubebuilder:validation:Optional

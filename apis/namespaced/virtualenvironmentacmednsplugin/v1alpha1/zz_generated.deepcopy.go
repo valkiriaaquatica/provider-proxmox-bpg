@@ -9,6 +9,7 @@
 package v1alpha1
 
 import (
+	"github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
 	runtime "k8s.io/apimachinery/pkg/runtime"
 )
 
@@ -156,22 +157,6 @@ func (in *EnvironmentAcmeDNSPluginObservation) DeepCopyInto(out *EnvironmentAcme
 		*out = new(string)
 		**out = **in
 	}
-	if in.Data != nil {
-		in, out := &in.Data, &out.Data
-		*out = make(map[string]*string, len(*in))
-		for key, val := range *in {
-			var outVal *string
-			if val == nil {
-				(*out)[key] = nil
-			} else {
-				inVal := (*in)[key]
-				in, out := &inVal, &outVal
-				*out = new(string)
-				**out = **in
-			}
-			(*out)[key] = outVal
-		}
-	}
 	if in.DataWo != nil {
 		in, out := &in.DataWo, &out.DataWo
 		*out = make(map[string]*string, len(*in))
@@ -238,21 +223,10 @@ func (in *EnvironmentAcmeDNSPluginParameters) DeepCopyInto(out *EnvironmentAcmeD
 		*out = new(string)
 		**out = **in
 	}
-	if in.Data != nil {
-		in, out := &in.Data, &out.Data
-		*out = make(map[string]*string, len(*in))
-		for key, val := range *in {
-			var outVal *string
-			if val == nil {
-				(*out)[key] = nil
-			} else {
-				inVal := (*in)[key]
-				in, out := &inVal, &outVal
-				*out = new(string)
-				**out = **in
-			}
-			(*out)[key] = outVal
-		}
+	if in.DataSecretRef != nil {
+		in, out := &in.DataSecretRef, &out.DataSecretRef
+		*out = new(v1.LocalSecretReference)
+		**out = **in
 	}
 	if in.DataWo != nil {
 		in, out := &in.DataWo, &out.DataWo

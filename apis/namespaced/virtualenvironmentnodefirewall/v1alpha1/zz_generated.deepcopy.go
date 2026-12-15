@@ -67,6 +67,11 @@ func (in *EnvironmentNodeFirewallInitParameters) DeepCopyInto(out *EnvironmentNo
 		*out = new(bool)
 		**out = **in
 	}
+	if in.NfConntrackAllowInvalid != nil {
+		in, out := &in.NfConntrackAllowInvalid, &out.NfConntrackAllowInvalid
+		*out = new(bool)
+		**out = **in
+	}
 	if in.NfConntrackMax != nil {
 		in, out := &in.NfConntrackMax, &out.NfConntrackMax
 		*out = new(float64)
@@ -100,6 +105,11 @@ func (in *EnvironmentNodeFirewallInitParameters) DeepCopyInto(out *EnvironmentNo
 	if in.TCPFlagsLogLevel != nil {
 		in, out := &in.TCPFlagsLogLevel, &out.TCPFlagsLogLevel
 		*out = new(string)
+		**out = **in
+	}
+	if in.Tcpflags != nil {
+		in, out := &in.Tcpflags, &out.Tcpflags
+		*out = new(bool)
 		**out = **in
 	}
 }
@@ -179,6 +189,11 @@ func (in *EnvironmentNodeFirewallObservation) DeepCopyInto(out *EnvironmentNodeF
 		*out = new(bool)
 		**out = **in
 	}
+	if in.NfConntrackAllowInvalid != nil {
+		in, out := &in.NfConntrackAllowInvalid, &out.NfConntrackAllowInvalid
+		*out = new(bool)
+		**out = **in
+	}
 	if in.NfConntrackMax != nil {
 		in, out := &in.NfConntrackMax, &out.NfConntrackMax
 		*out = new(float64)
@@ -212,6 +227,11 @@ func (in *EnvironmentNodeFirewallObservation) DeepCopyInto(out *EnvironmentNodeF
 	if in.TCPFlagsLogLevel != nil {
 		in, out := &in.TCPFlagsLogLevel, &out.TCPFlagsLogLevel
 		*out = new(string)
+		**out = **in
+	}
+	if in.Tcpflags != nil {
+		in, out := &in.Tcpflags, &out.Tcpflags
+		*out = new(bool)
 		**out = **in
 	}
 }
@@ -254,6 +274,11 @@ func (in *EnvironmentNodeFirewallParameters) DeepCopyInto(out *EnvironmentNodeFi
 		*out = new(bool)
 		**out = **in
 	}
+	if in.NfConntrackAllowInvalid != nil {
+		in, out := &in.NfConntrackAllowInvalid, &out.NfConntrackAllowInvalid
+		*out = new(bool)
+		**out = **in
+	}
 	if in.NfConntrackMax != nil {
 		in, out := &in.NfConntrackMax, &out.NfConntrackMax
 		*out = new(float64)
@@ -287,6 +312,11 @@ func (in *EnvironmentNodeFirewallParameters) DeepCopyInto(out *EnvironmentNodeFi
 	if in.TCPFlagsLogLevel != nil {
 		in, out := &in.TCPFlagsLogLevel, &out.TCPFlagsLogLevel
 		*out = new(string)
+		**out = **in
+	}
+	if in.Tcpflags != nil {
+		in, out := &in.Tcpflags, &out.Tcpflags
+		*out = new(bool)
 		**out = **in
 	}
 }

@@ -9,7 +9,8 @@ metadata:
 spec:
   forProvider:
     api: aws
-    data:
-      AWS_ACCESS_KEY_ID: EXAMPLE
-      AWS_SECRET_ACCESS_KEY: EXAMPLE
+    dataSecretRef:
+      key: example-key
+      name: example-secret
+      namespace: upbound-system
     plugin: test

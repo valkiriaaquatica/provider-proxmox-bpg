@@ -82,6 +82,10 @@ spec:
                     description: Enable NDP - Neighbor Discovery Protocol (defaults
                       to `true`).
                     type: boolean
+                  nfConntrackAllowInvalid:
+                    description: Allow invalid packets on connection tracking (defaults
+                      to `false`).
+                    type: boolean
                   nfConntrackMax:
                     description: Maximum number of tracked connections (defaults to
                       `262144`). Minimum value is `32768`.
@@ -108,8 +112,13 @@ spec:
                   tcpFlagsLogLevel:
                     description: 'Log level for illegal tcp flags filter. Must be
                       one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`,
-                      `info`, `debug`, `nolog` (defaults to `nolog`).'
+                      `info`, `debug`, `nolog` (defaults to `nolog`). Has no effect
+                      unless `tcpflags` is `true`.'
                     type: string
+                  tcpflags:
+                    description: Filter illegal combinations of TCP flags (defaults
+                      to `false`).
+                    type: boolean
                 type: object
               initProvider:
                 description: |-
@@ -146,6 +155,10 @@ spec:
                     description: Enable NDP - Neighbor Discovery Protocol (defaults
                       to `true`).
                     type: boolean
+                  nfConntrackAllowInvalid:
+                    description: Allow invalid packets on connection tracking (defaults
+                      to `false`).
+                    type: boolean
                   nfConntrackMax:
                     description: Maximum number of tracked connections (defaults to
                       `262144`). Minimum value is `32768`.
@@ -172,8 +185,13 @@ spec:
                   tcpFlagsLogLevel:
                     description: 'Log level for illegal tcp flags filter. Must be
                       one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`,
-                      `info`, `debug`, `nolog` (defaults to `nolog`).'
+                      `info`, `debug`, `nolog` (defaults to `nolog`). Has no effect
+                      unless `tcpflags` is `true`.'
                     type: string
+                  tcpflags:
+                    description: Filter illegal combinations of TCP flags (defaults
+                      to `false`).
+                    type: boolean
                 type: object
               managementPolicies:
                 default:
@@ -268,6 +286,10 @@ spec:
                     description: Enable NDP - Neighbor Discovery Protocol (defaults
                       to `true`).
                     type: boolean
+                  nfConntrackAllowInvalid:
+                    description: Allow invalid packets on connection tracking (defaults
+                      to `false`).
+                    type: boolean
                   nfConntrackMax:
                     description: Maximum number of tracked connections (defaults to
                       `262144`). Minimum value is `32768`.
@@ -294,8 +316,13 @@ spec:
                   tcpFlagsLogLevel:
                     description: 'Log level for illegal tcp flags filter. Must be
                       one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`,
-                      `info`, `debug`, `nolog` (defaults to `nolog`).'
+                      `info`, `debug`, `nolog` (defaults to `nolog`). Has no effect
+                      unless `tcpflags` is `true`.'
                     type: string
+                  tcpflags:
+                    description: Filter illegal combinations of TCP flags (defaults
+                      to `false`).
+                    type: boolean
                 type: object
               conditions:
                 description: Conditions of the resource.

@@ -30,6 +30,9 @@ type EnvironmentNodeFirewallInitParameters struct {
 	// Enable NDP - Neighbor Discovery Protocol (defaults to `true`).
 	Ndp *bool `json:"ndp,omitempty" tf:"ndp,omitempty"`
 
+	// Allow invalid packets on connection tracking (defaults to `false`).
+	NfConntrackAllowInvalid *bool `json:"nfConntrackAllowInvalid,omitempty" tf:"nf_conntrack_allow_invalid,omitempty"`
+
 	// Maximum number of tracked connections (defaults to `262144`). Minimum value is `32768`.
 	NfConntrackMax *float64 `json:"nfConntrackMax,omitempty" tf:"nf_conntrack_max,omitempty"`
 
@@ -48,8 +51,11 @@ type EnvironmentNodeFirewallInitParameters struct {
 	// Log level for SMURFS filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`).
 	SmurfLogLevel *string `json:"smurfLogLevel,omitempty" tf:"smurf_log_level,omitempty"`
 
-	// Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`).
+	// Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`). Has no effect unless `tcpflags` is `true`.
 	TCPFlagsLogLevel *string `json:"tcpFlagsLogLevel,omitempty" tf:"tcp_flags_log_level,omitempty"`
+
+	// Filter illegal combinations of TCP flags (defaults to `false`).
+	Tcpflags *bool `json:"tcpflags,omitempty" tf:"tcpflags,omitempty"`
 }
 
 type EnvironmentNodeFirewallObservation struct {
@@ -71,6 +77,9 @@ type EnvironmentNodeFirewallObservation struct {
 	// Enable NDP - Neighbor Discovery Protocol (defaults to `true`).
 	Ndp *bool `json:"ndp,omitempty" tf:"ndp,omitempty"`
 
+	// Allow invalid packets on connection tracking (defaults to `false`).
+	NfConntrackAllowInvalid *bool `json:"nfConntrackAllowInvalid,omitempty" tf:"nf_conntrack_allow_invalid,omitempty"`
+
 	// Maximum number of tracked connections (defaults to `262144`). Minimum value is `32768`.
 	NfConntrackMax *float64 `json:"nfConntrackMax,omitempty" tf:"nf_conntrack_max,omitempty"`
 
@@ -89,8 +98,11 @@ type EnvironmentNodeFirewallObservation struct {
 	// Log level for SMURFS filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`).
 	SmurfLogLevel *string `json:"smurfLogLevel,omitempty" tf:"smurf_log_level,omitempty"`
 
-	// Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`).
+	// Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`). Has no effect unless `tcpflags` is `true`.
 	TCPFlagsLogLevel *string `json:"tcpFlagsLogLevel,omitempty" tf:"tcp_flags_log_level,omitempty"`
+
+	// Filter illegal combinations of TCP flags (defaults to `false`).
+	Tcpflags *bool `json:"tcpflags,omitempty" tf:"tcpflags,omitempty"`
 }
 
 type EnvironmentNodeFirewallParameters struct {
@@ -115,6 +127,10 @@ type EnvironmentNodeFirewallParameters struct {
 	// +kubebuilder:validation:Optional
 	Ndp *bool `json:"ndp,omitempty" tf:"ndp,omitempty"`
 
+	// Allow invalid packets on connection tracking (defaults to `false`).
+	// +kubebuilder:validation:Optional
+	NfConntrackAllowInvalid *bool `json:"nfConntrackAllowInvalid,omitempty" tf:"nf_conntrack_allow_invalid,omitempty"`
+
 	// Maximum number of tracked connections (defaults to `262144`). Minimum value is `32768`.
 	// +kubebuilder:validation:Optional
 	NfConntrackMax *float64 `json:"nfConntrackMax,omitempty" tf:"nf_conntrack_max,omitempty"`
@@ -139,9 +155,13 @@ type EnvironmentNodeFirewallParameters struct {
 	// +kubebuilder:validation:Optional
 	SmurfLogLevel *string `json:"smurfLogLevel,omitempty" tf:"smurf_log_level,omitempty"`
 
-	// Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`).
+	// Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`). Has no effect unless `tcpflags` is `true`.
 	// +kubebuilder:validation:Optional
 	TCPFlagsLogLevel *string `json:"tcpFlagsLogLevel,omitempty" tf:"tcp_flags_log_level,omitempty"`
+
+	// Filter illegal combinations of TCP flags (defaults to `false`).
+	// +kubebuilder:validation:Optional
+	Tcpflags *bool `json:"tcpflags,omitempty" tf:"tcpflags,omitempty"`
 }
 
 // EnvironmentNodeFirewallSpec defines the desired state of EnvironmentNodeFirewall

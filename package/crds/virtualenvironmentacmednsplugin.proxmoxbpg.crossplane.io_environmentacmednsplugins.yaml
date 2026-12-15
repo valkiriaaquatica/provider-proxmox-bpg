@@ -79,14 +79,21 @@ spec:
                       (String) API plugin name.
                       API plugin name.
                     type: string
-                  data:
-                    additionalProperties:
-                      type: string
+                  dataSecretRef:
                     description: |-
                       (Map of String) DNS plugin data.
                       DNS plugin data.
+                    properties:
+                      name:
+                        description: Name of the secret.
+                        type: string
+                      namespace:
+                        description: Namespace of the secret.
+                        type: string
+                    required:
+                    - name
+                    - namespace
                     type: object
-                    x-kubernetes-map-type: granular
                   dataWo:
                     additionalProperties:
                       type: string
@@ -137,14 +144,10 @@ spec:
                       (String) API plugin name.
                       API plugin name.
                     type: string
-                  data:
+                  dataSecretRef:
                     additionalProperties:
                       type: string
-                    description: |-
-                      (Map of String) DNS plugin data.
-                      DNS plugin data.
                     type: object
-                    x-kubernetes-map-type: granular
                   dataWo:
                     additionalProperties:
                       type: string
@@ -283,14 +286,6 @@ spec:
                       (String) API plugin name.
                       API plugin name.
                     type: string
-                  data:
-                    additionalProperties:
-                      type: string
-                    description: |-
-                      (Map of String) DNS plugin data.
-                      DNS plugin data.
-                    type: object
-                    x-kubernetes-map-type: granular
                   dataWo:
                     additionalProperties:
                       type: string

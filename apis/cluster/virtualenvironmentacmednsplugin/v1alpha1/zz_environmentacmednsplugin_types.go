@@ -21,11 +21,9 @@ type EnvironmentAcmeDNSPluginInitParameters struct {
 
 	Data map[string]*string `json:"dataSecretRef,omitempty" tf:"-"`
 
-	// DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.11+. Mutually exclusive with `data`. Pair with `data_wo_version` to push rotated values.
-	// +mapType=granular
-	DataWo map[string]*string `json:"dataWo,omitempty" tf:"data_wo,omitempty"`
+	DataWo map[string]*string `json:"dataWoSecretRef,omitempty" tf:"-"`
 
-	// Version counter for `data_wo`.
+	// Version counter for `data_wo`. Increment this value to signal a rotation and force the new `data_wo` to be sent. Removing both arguments signals that the DNS plugin data should be deleted.
 	DataWoVersion *float64 `json:"dataWoVersion,omitempty" tf:"data_wo_version,omitempty"`
 
 	// (String) SHA1 digest of the current configuration. Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
@@ -51,11 +49,7 @@ type EnvironmentAcmeDNSPluginObservation struct {
 	// API plugin name.
 	API *string `json:"api,omitempty" tf:"api,omitempty"`
 
-	// DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.11+. Mutually exclusive with `data`. Pair with `data_wo_version` to push rotated values.
-	// +mapType=granular
-	DataWo map[string]*string `json:"dataWo,omitempty" tf:"data_wo,omitempty"`
-
-	// Version counter for `data_wo`.
+	// Version counter for `data_wo`. Increment this value to signal a rotation and force the new `data_wo` to be sent. Removing both arguments signals that the DNS plugin data should be deleted.
 	DataWoVersion *float64 `json:"dataWoVersion,omitempty" tf:"data_wo_version,omitempty"`
 
 	// (String) SHA1 digest of the current configuration. Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
@@ -89,12 +83,11 @@ type EnvironmentAcmeDNSPluginParameters struct {
 	// +kubebuilder:validation:Optional
 	DataSecretRef *v1.SecretReference `json:"dataSecretRef,omitempty" tf:"-"`
 
-	// DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.11+. Mutually exclusive with `data`. Pair with `data_wo_version` to push rotated values.
+	// DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.11+. Mutually exclusive with `data`. A rotation or removal is only detected when `data_wo_version` is set.
 	// +kubebuilder:validation:Optional
-	// +mapType=granular
-	DataWo map[string]*string `json:"dataWo,omitempty" tf:"data_wo,omitempty"`
+	DataWoSecretRef *v1.SecretReference `json:"dataWoSecretRef,omitempty" tf:"-"`
 
-	// Version counter for `data_wo`.
+	// Version counter for `data_wo`. Increment this value to signal a rotation and force the new `data_wo` to be sent. Removing both arguments signals that the DNS plugin data should be deleted.
 	// +kubebuilder:validation:Optional
 	DataWoVersion *float64 `json:"dataWoVersion,omitempty" tf:"data_wo_version,omitempty"`
 

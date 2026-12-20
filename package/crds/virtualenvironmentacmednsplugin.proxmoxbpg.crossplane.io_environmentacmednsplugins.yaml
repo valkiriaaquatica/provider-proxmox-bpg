@@ -94,16 +94,26 @@ spec:
                     - name
                     - namespace
                     type: object
-                  dataWo:
-                    additionalProperties:
-                      type: string
+                  dataWoSecretRef:
                     description: DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.11+.
-                      Mutually exclusive with `data`. Pair with `data_wo_version`
-                      to push rotated values.
+                      Mutually exclusive with `data`. A rotation or removal is only
+                      detected when `data_wo_version` is set.
+                    properties:
+                      name:
+                        description: Name of the secret.
+                        type: string
+                      namespace:
+                        description: Namespace of the secret.
+                        type: string
+                    required:
+                    - name
+                    - namespace
                     type: object
-                    x-kubernetes-map-type: granular
                   dataWoVersion:
-                    description: Version counter for `data_wo`.
+                    description: Version counter for `data_wo`. Increment this value
+                      to signal a rotation and force the new `data_wo` to be sent.
+                      Removing both arguments signals that the DNS plugin data should
+                      be deleted.
                     type: number
                   digest:
                     description: |-
@@ -148,16 +158,15 @@ spec:
                     additionalProperties:
                       type: string
                     type: object
-                  dataWo:
+                  dataWoSecretRef:
                     additionalProperties:
                       type: string
-                    description: DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.11+.
-                      Mutually exclusive with `data`. Pair with `data_wo_version`
-                      to push rotated values.
                     type: object
-                    x-kubernetes-map-type: granular
                   dataWoVersion:
-                    description: Version counter for `data_wo`.
+                    description: Version counter for `data_wo`. Increment this value
+                      to signal a rotation and force the new `data_wo` to be sent.
+                      Removing both arguments signals that the DNS plugin data should
+                      be deleted.
                     type: number
                   digest:
                     description: |-
@@ -286,16 +295,11 @@ spec:
                       (String) API plugin name.
                       API plugin name.
                     type: string
-                  dataWo:
-                    additionalProperties:
-                      type: string
-                    description: DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.11+.
-                      Mutually exclusive with `data`. Pair with `data_wo_version`
-                      to push rotated values.
-                    type: object
-                    x-kubernetes-map-type: granular
                   dataWoVersion:
-                    description: Version counter for `data_wo`.
+                    description: Version counter for `data_wo`. Increment this value
+                      to signal a rotation and force the new `data_wo` to be sent.
+                      Removing both arguments signals that the DNS plugin data should
+                      be deleted.
                     type: number
                   digest:
                     description: |-

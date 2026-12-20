@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.28.0](https://github.com/valkiriaaquatica/provider-proxmox-bpg/compare/v1.27.0...v1.28.0) (2026-12-20)
+
+
+### Features
+
+* **deps:** update bpg/terraform-provider-proxmox (v0.126.0 → v0.127.0) ([#318](https://github.com/valkiriaaquatica/provider-proxmox-bpg/issues/318)) ([7193163](https://github.com/valkiriaaquatica/provider-proxmox-bpg/commit/719316392eb21ebac7898383e2f86cb4ff2336a6))
+
 ## [1.27.0](https://github.com/valkiriaaquatica/provider-proxmox-bpg/compare/v1.26.0...v1.27.0) (2026-12-15)
 
 

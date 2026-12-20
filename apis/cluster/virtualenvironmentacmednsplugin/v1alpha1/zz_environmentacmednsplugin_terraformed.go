@@ -21,7 +21,7 @@ func (mg *EnvironmentAcmeDNSPlugin) GetTerraformResourceType() string {
 
 // GetConnectionDetailsMapping for this EnvironmentAcmeDNSPlugin
 func (tr *EnvironmentAcmeDNSPlugin) GetConnectionDetailsMapping() map[string]string {
-	return map[string]string{"data": "dataSecretRef"}
+	return map[string]string{"data": "dataSecretRef", "data_wo": "dataWoSecretRef"}
 }
 
 // GetObservation of this EnvironmentAcmeDNSPlugin

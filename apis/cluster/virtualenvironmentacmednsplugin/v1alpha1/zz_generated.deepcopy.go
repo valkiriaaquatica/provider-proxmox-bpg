@@ -157,22 +157,6 @@ func (in *EnvironmentAcmeDNSPluginObservation) DeepCopyInto(out *EnvironmentAcme
 		*out = new(string)
 		**out = **in
 	}
-	if in.DataWo != nil {
-		in, out := &in.DataWo, &out.DataWo
-		*out = make(map[string]*string, len(*in))
-		for key, val := range *in {
-			var outVal *string
-			if val == nil {
-				(*out)[key] = nil
-			} else {
-				inVal := (*in)[key]
-				in, out := &inVal, &outVal
-				*out = new(string)
-				**out = **in
-			}
-			(*out)[key] = outVal
-		}
-	}
 	if in.DataWoVersion != nil {
 		in, out := &in.DataWoVersion, &out.DataWoVersion
 		*out = new(float64)
@@ -228,21 +212,10 @@ func (in *EnvironmentAcmeDNSPluginParameters) DeepCopyInto(out *EnvironmentAcmeD
 		*out = new(v1.SecretReference)
 		**out = **in
 	}
-	if in.DataWo != nil {
-		in, out := &in.DataWo, &out.DataWo
-		*out = make(map[string]*string, len(*in))
-		for key, val := range *in {
-			var outVal *string
-			if val == nil {
-				(*out)[key] = nil
-			} else {
-				inVal := (*in)[key]
-				in, out := &inVal, &outVal
-				*out = new(string)
-				**out = **in
-			}
-			(*out)[key] = outVal
-		}
+	if in.DataWoSecretRef != nil {
+		in, out := &in.DataWoSecretRef, &out.DataWoSecretRef
+		*out = new(v1.SecretReference)
+		**out = **in
 	}
 	if in.DataWoVersion != nil {
 		in, out := &in.DataWoVersion, &out.DataWoVersion

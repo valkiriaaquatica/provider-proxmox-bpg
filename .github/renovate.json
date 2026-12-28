@@ -9,7 +9,6 @@
   "automergeType": "pr",
   "automergeStrategy": "squash",
   "commitMessageAction": "update",
-
   "customManagers": [
     {
       "customType": "regex",
@@ -48,13 +47,31 @@
       "semanticCommitScope": "deps"
     },
     {
-      "matchUpdateTypes": ["major"],
+      "matchUpdateTypes": [
+        "major"
+      ],
       "commitMessagePrefix": "{{semanticCommitType}}({{semanticCommitScope}}):"
     },
     {
-      "matchDepTypes": ["devDependencies"],
-      "matchUpdateTypes": ["patch", "minor"],
+      "matchDepTypes": [
+        "devDependencies"
+      ],
+      "matchUpdateTypes": [
+        "patch",
+        "minor"
+      ],
       "automerge": true
+    },
+    {
+      "matchManagers": [
+        "gomod"
+      ],
+      "matchPackageNames": [
+        "dario.cat/mergo"
+      ],
+      "postUpdateOptions": [
+        "gomodTidy"
+      ]
     }
   ]
 }
